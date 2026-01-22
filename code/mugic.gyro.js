@@ -36,12 +36,16 @@ function bang() {
     // Store the conjugate (inverse) of current quaternion
     
     var norm_sq = qw * qw + qx * qx + qy * qy + qz * qz;
+    // Guard against invalid zero-length quaternions to avoid NaNs
+    if (norm_sq === 0) return;
+    // Normalize using sqrt(norm_sq) to get true unit length
+    var inv_norm = 1.0 / Math.sqrt(norm_sq);
     
     // Conjugate: negate imaginary components and normalize
-    qw0 = qw / norm_sq;
-    qx0 = -qx / norm_sq;
-    qy0 = -qy / norm_sq;
-    qz0 = -qz / norm_sq;
+    qw0 = qw * inv_norm;
+    qx0 = -qx * inv_norm;
+    qy0 = -qy * inv_norm;
+    qz0 = -qz * inv_norm;
     
     outlet(1, 'reference frame reset');
 }
@@ -62,10 +66,14 @@ function list() {
 
     // Normalize incoming quaternion to unit length
     var norm_sq = qw * qw + qx * qx + qy * qy + qz * qz;
-    qw /= norm_sq;
-    qx /= norm_sq;
-    qy /= norm_sq;
-    qz /= norm_sq;
+    // Guard against invalid zero-length quaternions to avoid NaNs
+    if (norm_sq === 0) return;
+    // Normalize using sqrt(norm_sq) to get true unit length
+    var inv_norm = 1.0 / Math.sqrt(norm_sq);
+    qw *= inv_norm;
+    qx *= inv_norm;
+    qy *= inv_norm;
+    qz *= inv_norm;
 
     // Transform to reference frame: q_rel = q0_conjugate * q_current
     var qw1 = qw0 * qw - qx0 * qx - qy0 * qy - qz0 * qz;
@@ -75,10 +83,14 @@ function list() {
 
     // Normalize result
     norm_sq = qw1 * qw1 + qx1 * qx1 + qy1 * qy1 + qz1 * qz1;
-    qw1 /= norm_sq;
-    qx1 /= norm_sq;
-    qy1 /= norm_sq;
-    qz1 /= norm_sq;
+    // Guard against invalid zero-length quaternions to avoid NaNs
+    if (norm_sq === 0) return;
+    // Normalize using sqrt(norm_sq) to keep unit quaternion constraint
+    inv_norm = 1.0 / Math.sqrt(norm_sq);
+    qw1 *= inv_norm;
+    qx1 *= inv_norm;
+    qy1 *= inv_norm;
+    qz1 *= inv_norm;
 
     // Apply quaternion rotation to gyroscope vector
     // Rotation matrix derived from quaternion [w, x, y, z]
