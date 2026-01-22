@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Max/MSP
+*.mxo
+
+# Development/old versions
+.dev/
