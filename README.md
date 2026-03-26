@@ -4,10 +4,6 @@
 
 Motion-based music control system for Max/MSP using [MUGIC®](https://mugic-motion.gitbook.io/mugic-r-documentation) sensor data.
 
-## Overview
-
-Transform physical gestures into control signals for real-time interaction.
-
 ## Features
 
 - **Quaternion to Euler conversion** with configurable multi-rotation tracking
@@ -35,7 +31,7 @@ Transform physical gestures into control signals for real-time interaction.
 2. Connect your MUGIC® sensor
 3. Use calibration workflow:
    - Set calibration range
-   - Output automatically scales to -1 to 1 range (configurable)
+   - Output automatically scales to -1 to 1 range
 
 ## Configuration
 
@@ -49,4 +45,4 @@ Transform physical gestures into control signals for real-time interaction.
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
+See [LICENSE](LICENSE) for details.

@@ -38,7 +38,7 @@ var default_range = 180;
 
 // Mode toggles
 var enable_wrapping = 1;  // 0 = unbounded output, 1 = wrap at ±default_range
-var enable_foldback = 1;  // 1 = fold-back (overrides wrapping), 0 = use wrapping setting
+var enable_foldback = 0;  // 1 = fold-back (overrides wrapping), 0 = use wrapping setting
 
 // Setters for runtime control
 function setrange(value) {
